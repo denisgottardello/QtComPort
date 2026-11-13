@@ -36,7 +36,7 @@
     #include "qdterminal.h"
 #endif
 
-#define VERSION QString("0.0.31.0")
+#define VERSION QString("0.0.32.0")
 
 namespace Ui {
     class QFMainForm;
@@ -53,7 +53,7 @@ public:
 
 private:
     Ui::QFMainForm *ui;
-    QNetworkAccessManager *NetworkAccessManager= nullptr;
+    QNetworkAccessManager *pQNetworkAccessManager= nullptr;
     void ReadConfigurationFile(QString Path);
 
 private slots:

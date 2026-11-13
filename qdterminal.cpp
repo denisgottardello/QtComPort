@@ -824,6 +824,12 @@ void QDTerminal::on_QSBNewLineAfterMs_valueChanged(int ) {
     on_QRBPrintableOnly_clicked();
 }
 
+void QDTerminal::on_QTBCustomPattern_clicked() {
+    QDCustomPattern CustomPattern(this);
+    CustomPattern.ui->QLECustomPatternHex->setText(CustomPatternHex);
+    if (CustomPattern.exec()== QDialog::Accepted) CustomPatternHex= CustomPattern.ui->QLECustomPatternHex->text();
+}
+
 void QDTerminal::on_QTBTerminalLogFormats_clicked() {
     QDTerminalLogFormats TerminalLogFormats(this);
     switch (TerminalLogFormat) {
@@ -1068,6 +1074,8 @@ void QDTerminal::ReadConfigurationFile() {
     ui->QCBSpecialCharacters->setChecked(Settings.value("SpecialCharacters", false).toBool());
     ui->QRBCR->setChecked(Settings.value("NewLineWidth", "lf").toString().compare("cr")== 0);
     ui->QRBLF->setChecked(Settings.value("NewLineWidth", "lf").toString().compare("lf")== 0);
+    ui->QRBCustomPattern->setChecked(Settings.value("NewLineWidth", "lf").toString().compare("custompattern")== 0);
+    CustomPatternHex= Settings.value("CustomPatternHex", "0a").toString();
     switch(Mode) {
         case MODE_BLUETOOTH_LOW_ENERGY: OpenBluetoothLowEnergy(); break;
         case MODE_RS232: OpenComPort(); break;
@@ -1102,6 +1110,7 @@ void QDTerminal::SaveProfile(QString ConnectionPath) {
     Settings.setValue("BluetoothLowEnergyDevice", BluetoothLowEnergyDevice);
     Settings.setValue("BluetoothLowEnergyReadPolling", BluetoothLowEnergyReadPolling);
     Settings.setValue("ComPort", ComPort);
+    Settings.setValue("CustomPatternHex", CustomPatternHex);
     Settings.setValue("BaudRate", BaudRate);
     Settings.setValue("BackgroundColor", ui->QPTELog->palette().color(QPalette::Base).name());
     Settings.setValue("ByteSize", ByteSize);
@@ -1114,7 +1123,6 @@ void QDTerminal::SaveProfile(QString ConnectionPath) {
     Settings.setValue("Mode", Mode);
     Settings.setValue("NewLineAfter", ui->QGBNewLineAfter->isChecked());
     Settings.setValue("NewLineAfterMs", ui->QSBNewLineAfterMs->value());
-    Settings.setValue("NewLineWidth", ui->QRBCR->isChecked() ? "cr" : "lf");
     Settings.setValue("Parity", QString(Parity));
     Settings.setValue("RowCount", ui->QCBRowCount->isChecked());
     Settings.setValue("SendBreak", SendBreak);
@@ -1131,6 +1139,9 @@ void QDTerminal::SaveProfile(QString ConnectionPath) {
     else if (ui->QRBDec->isChecked()) Settings.setValue("ViewMode", 2);
     else if (ui->QRBHex->isChecked()) Settings.setValue("ViewMode", 3);
     else if (ui->QRBBin->isChecked()) Settings.setValue("ViewMode", 4);
+    if (ui->QRBCR->isChecked()) Settings.setValue("NewLineWidth", "cr");
+    else if (ui->QRBLF->isChecked()) Settings.setValue("NewLineWidth", "lf");
+    else if (ui->QRBCustomPattern->isChecked()) Settings.setValue("NewLineWidth", "custompattern");
     Settings.endGroup();
     Settings.beginGroup("CommandsSequence");
     int Index= 0;
@@ -1154,7 +1165,21 @@ void QDTerminal::ShowBufferIn(QByteArray &QBABufferIn) {
     }
     Row *pRow= &QVRows.last();
     if (ui->QRBPrintableOnly->isChecked() || ui->QRBSym->isChecked()) {
-        QStringList QSLBufferIn= QString(QBABufferIn).split(ui->QRBLF->isChecked() ? '\n' : '\r');
+        QStringList QSLBufferIn;
+        if (ui->QRBLF->isChecked()) QSLBufferIn= QString(QBABufferIn).split('\n');
+        else if (ui->QRBCR->isChecked()) QSLBufferIn= QString(QBABufferIn).split('\r');
+        else {
+            QByteArray Separator= QByteArray::fromHex(CustomPatternHex.toLatin1());
+            if (Separator.length()) {
+                int Position= 0;
+                int Index= 0;
+                while ((Index= QBABufferIn.indexOf(Separator, Position))!= -1) {
+                    QSLBufferIn.append(QBABufferIn.mid(Position, Index- Position));
+                    Position= Index+ Separator.size();
+                }
+                QSLBufferIn.append(QBABufferIn.mid(Position, Index- Position));
+            } else QSLBufferIn.append(QBABufferIn);
+        }
         for (int count= 0; count< QSLBufferIn.length(); count++) {
             if (count> 0) {
                 Row row;
@@ -1183,14 +1208,29 @@ void QDTerminal::ShowBufferIn(QByteArray &QBABufferIn) {
                 }
             }
         }
-        for (int count= 0; count< QBABufferIn.length(); count++) {
-            pRow->QBAValue.append(QBABufferIn.at(count));
-            if (pRow->QBAValue.length()> 0 && pRow->QDTRow.isNull()) pRow->QDTRow= QDateTime::currentDateTime();
-            if (QBABufferIn.at(count)== (ui->QRBLF->isChecked() ? '\n' : '\r')) {
-                Row row;
-                QVRows.append(row);
-                pRow= &QVRows.last();
+        if (ui->QRBCR->isChecked() || ui->QRBLF->isChecked()) {
+            for (int count= 0; count< QBABufferIn.length(); count++) {
+                pRow->QBAValue.append(QBABufferIn.at(count));
+                if (pRow->QBAValue.length()> 0 && pRow->QDTRow.isNull()) pRow->QDTRow= QDateTime::currentDateTime();
+                if (QBABufferIn.at(count)== (ui->QRBLF->isChecked() ? '\n' : '\r')) {
+                    Row row;
+                    QVRows.append(row);
+                    pRow= &QVRows.last();
+                }
             }
+        } else {
+            QByteArray Separator= QByteArray::fromHex(CustomPatternHex.toLatin1());
+            if (Separator.length()) {
+                int Position= 0;
+                int Index= 0;
+                while ((Index= QBABufferIn.indexOf(Separator, Position))!= -1) {
+                    pRow->QBAValue.append(QBABufferIn.mid(Position, Index- Position));
+                    Row row;
+                    QVRows.append(row);
+                    pRow= &QVRows.last();
+                    Position= Index+ Separator.size();
+                }
+            } else pRow->QBAValue.append(QBABufferIn);
         }
     }
     while (QVRows.length()> 2048) QVRows.removeFirst();

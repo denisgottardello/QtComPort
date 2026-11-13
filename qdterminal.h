@@ -29,6 +29,7 @@
 #include "QTimer"
 #include "qcsslserver.h"
 #include "qdcolors.h"
+#include "qdcustompattern.h"
 #include "qdfontdialog.h"
 #include "qdopencomport.h"
 #include <QDialog>
@@ -137,6 +138,7 @@ private slots:
     void on_QPBSendHistory_clicked();
     void on_QRBSym_clicked();
     void on_QSBNewLineAfterMs_valueChanged(int arg1);
+    void on_QTBCustomPattern_clicked();
     void on_QTBTerminalLogFormats_clicked();
     void OnCloseCommandsSequence();
     void OnNewConnection();
@@ -162,7 +164,7 @@ private:
     QLowEnergyService::WriteMode LowEnergyServiceWriteMode;
     QSerialPort SerialPort;
     QSerialPort::PinoutSignals pinoutSignals;
-    QString ConnectionPath, DirectoryPath, FontColor, FontColorWarnings;
+    QString ConnectionPath, DirectoryPath, FontColor, FontColorWarnings, CustomPatternHex;
     QStringList QSLHistory;
     QSslSocket *pQSslSocketClient= nullptr;
     QTcpServer *pQTcpServer= nullptr;

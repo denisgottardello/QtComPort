@@ -144,6 +144,29 @@
     </message>
 </context>
 <context>
+    <name>QDCustomPattern</name>
+    <message>
+        <location filename="qdcustompattern.ui" line="14"/>
+        <source>Custom pattern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="qdcustompattern.ui" line="50"/>
+        <source>Hex value 0x</source>
+        <translation type="unfinished">Valore hex 0x</translation>
+    </message>
+    <message>
+        <location filename="qdcustompattern.ui" line="101"/>
+        <source>Cancel</source>
+        <translation type="unfinished">Annulla</translation>
+    </message>
+    <message>
+        <location filename="qdcustompattern.ui" line="108"/>
+        <source>Ok</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QDFontDialog</name>
     <message>
         <location filename="qdfontdialog.ui" line="14"/>
@@ -495,6 +518,7 @@
     </message>
     <message>
         <location filename="qdterminal.ui" line="379"/>
+        <location filename="qdterminal.ui" line="431"/>
         <source>...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -534,22 +558,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="427"/>
+        <location filename="qdterminal.ui" line="424"/>
+        <source>Custom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="qdterminal.ui" line="444"/>
         <source>New line after</source>
         <translation type="unfinished">Caporiga dopo</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="467"/>
+        <location filename="qdterminal.ui" line="484"/>
         <source>ms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="477"/>
+        <location filename="qdterminal.ui" line="494"/>
         <source>Row count</source>
         <translation type="unfinished">Numero riga</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="487"/>
+        <location filename="qdterminal.ui" line="504"/>
         <source>Timestamp</source>
         <translation type="unfinished"></translation>
     </message>
@@ -562,122 +591,122 @@
         <translation type="obsolete">Dopo LF</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="497"/>
+        <location filename="qdterminal.ui" line="514"/>
         <source>Autoscroll</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="557"/>
+        <location filename="qdterminal.ui" line="574"/>
         <source>Commands sequence</source>
         <translation type="unfinished">Sequenza comandi</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="593"/>
+        <location filename="qdterminal.ui" line="610"/>
         <source>Send history</source>
         <translation type="unfinished">Invia storico</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="603"/>
+        <location filename="qdterminal.ui" line="620"/>
         <source>Send</source>
         <translation type="unfinished">Invia</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="628"/>
+        <location filename="qdterminal.ui" line="645"/>
         <source>Clear</source>
         <translation type="unfinished">Pulisci</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="635"/>
+        <location filename="qdterminal.ui" line="652"/>
         <source>Select all</source>
         <translation type="unfinished">Seleziona tutto</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="642"/>
+        <location filename="qdterminal.ui" line="659"/>
         <source>Copy</source>
         <translation type="unfinished">Copia</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="649"/>
-        <location filename="qdterminal.cpp" line="688"/>
+        <location filename="qdterminal.ui" line="666"/>
+        <location filename="qdterminal.cpp" line="692"/>
         <source>Save to file</source>
         <translation type="unfinished">Salva su file</translation>
     </message>
     <message>
-        <location filename="qdterminal.ui" line="659"/>
+        <location filename="qdterminal.ui" line="676"/>
         <source>Send file</source>
         <translation type="unfinished">Invia file</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="164"/>
+        <location filename="qdterminal.cpp" line="168"/>
         <source>Bluetooth low energy disconnected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="171"/>
+        <location filename="qdterminal.cpp" line="175"/>
         <source>Service </source>
         <translation type="unfinished">Servizio </translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="173"/>
+        <location filename="qdterminal.cpp" line="177"/>
         <source>Services discovery finished</source>
         <translation type="unfinished">Ricerca servizi terminato</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="194"/>
+        <location filename="qdterminal.cpp" line="198"/>
         <source>Device found, trying to connect and discover services...</source>
         <translation type="unfinished">Dispositivo trovato, connessione e ricerca servizi...</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="207"/>
+        <location filename="qdterminal.cpp" line="211"/>
         <source>Device not found</source>
         <translation type="unfinished">Dispositivo non trovato</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="229"/>
+        <location filename="qdterminal.cpp" line="233"/>
         <source>Write characteristic found (WriteWithoutResponse)</source>
         <translation type="unfinished">Attributo di scrittura trovato (WriteWithoutResponse)</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="237"/>
+        <location filename="qdterminal.cpp" line="241"/>
         <source>Read characteristic found</source>
         <translation type="unfinished">Attributo di lettura trovato</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="252"/>
-        <location filename="qdterminal.cpp" line="346"/>
-        <location filename="qdterminal.cpp" line="364"/>
+        <location filename="qdterminal.cpp" line="256"/>
+        <location filename="qdterminal.cpp" line="350"/>
+        <location filename="qdterminal.cpp" line="368"/>
         <source>Connected</source>
         <translation type="unfinished">Connesso</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="271"/>
-        <location filename="qdterminal.cpp" line="285"/>
+        <location filename="qdterminal.cpp" line="275"/>
+        <location filename="qdterminal.cpp" line="289"/>
         <source>Disconnected</source>
         <translation type="unfinished">Disconnesso</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="341"/>
-        <location filename="qdterminal.cpp" line="357"/>
+        <location filename="qdterminal.cpp" line="345"/>
+        <location filename="qdterminal.cpp" line="361"/>
         <source>Connection from</source>
         <translation type="unfinished">Connessione da</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="676"/>
+        <location filename="qdterminal.cpp" line="680"/>
         <source>Save As</source>
         <translation type="unfinished">Salva come</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="883"/>
+        <location filename="qdterminal.cpp" line="850"/>
         <source>Bluetooth low energy, device: </source>
         <translation type="unfinished">Bluetooth low energy, dispositivo: </translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="884"/>
+        <location filename="qdterminal.cpp" line="851"/>
         <source> device discovery...</source>
         <translation type="unfinished"> ricerca dispositivo...</translation>
     </message>
     <message>
-        <location filename="qdterminal.cpp" line="951"/>
+        <location filename="qdterminal.cpp" line="918"/>
         <source>The ComPort is already in use!</source>
         <translation type="unfinished">La porta è già in uso!</translation>
     </message>
@@ -796,7 +825,7 @@
         <translation type="obsolete">Apri file di connessione</translation>
     </message>
     <message>
-        <location filename="qfmainform.cpp" line="129"/>
+        <location filename="qfmainform.cpp" line="126"/>
         <source>New</source>
         <translation type="unfinished">Nuovo</translation>
     </message>

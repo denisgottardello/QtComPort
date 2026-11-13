@@ -35,13 +35,13 @@ QFMainForm::QFMainForm(QWidget *parent) : QMainWindow(parent), ui(new Ui::QFMain
     QRect scr= QApplication::screens().at(0)->geometry();
     move(scr.center()- rect().center());
     if (QCoreApplication::arguments().count()> 1) ReadConfigurationFile(QCoreApplication::arguments().at(1));
-    NetworkAccessManager= new QNetworkAccessManager(this);
-    connect(NetworkAccessManager, SIGNAL(finished(QNetworkReply*)), this, SLOT(finished(QNetworkReply*)));
-    NetworkAccessManager->get(QNetworkRequest(QUrl("http://www.denisgottardello.it/QtComPort/QtComPortVersion.txt")));
+    pQNetworkAccessManager= new QNetworkAccessManager(this);
+    connect(pQNetworkAccessManager, SIGNAL(finished(QNetworkReply*)), this, SLOT(finished(QNetworkReply*)));
+    pQNetworkAccessManager->get(QNetworkRequest(QUrl("http://www.denisgottardello.it/QtComPort/QtComPortVersion.txt")));
 }
 
 QFMainForm::~QFMainForm() {
-    if (NetworkAccessManager) delete NetworkAccessManager;
+    if (pQNetworkAccessManager) delete pQNetworkAccessManager;
     delete ui;
 }
 
@@ -79,7 +79,6 @@ void QFMainForm::on_QPBBridge_clicked() {
         connect(RadioButton1.RadioButton, SIGNAL(toggled(bool)), &Bridge, SLOT(OnTerminalsToggled(bool)));
         Bridge.ui->QLWConnections1->setItemWidget(NewItem1, RadioButton1.RadioButton);
         Bridge.QVTerminalRadioButtons1.append(RadioButton1);
-
         QDBridge::TerminalRadioButton RadioButton2;
         QListWidgetItem *NewItem2= new QListWidgetItem(Bridge.ui->QLWConnections2);
         RadioButton2.RadioButton= new QRadioButton();

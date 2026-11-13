@@ -18,6 +18,7 @@ unix:!mac {
 SOURCES += main.cpp\
     qcsslserver.cpp \
     qdcommandssequence.cpp \
+    qdcustompattern.cpp \
     qdterminallogformats.cpp \
         qfmainform.cpp \
     qdopencomport.cpp \
@@ -29,6 +30,7 @@ SOURCES += main.cpp\
 HEADERS  += qfmainform.h \
     qcsslserver.h \
     qdcommandssequence.h \
+    qdcustompattern.h \
     qdopencomport.h \
     qdfontdialog.h \
     qdterminal.h \
@@ -38,6 +40,7 @@ HEADERS  += qfmainform.h \
 
 FORMS    += qfmainform.ui \
     qdcommandssequence.ui \
+    qdcustompattern.ui \
     qdopencomport.ui \
     qdfontdialog.ui \
     qdterminal.ui \

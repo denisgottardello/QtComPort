@@ -36,7 +36,7 @@
     #include "qdterminal.h"
 #endif
 
-#define VERSION QString("0.0.32.0")
+#define VERSION QString("0.0.33.0")
 
 namespace Ui {
     class QFMainForm;

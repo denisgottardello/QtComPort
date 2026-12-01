@@ -717,7 +717,7 @@ void QDTerminal::on_QPBSelectAll_clicked() {
 }
 
 void QDTerminal::on_QPBSendFile_clicked() {
-    QFileDialog FileDialog;
+    QFileDialog FileDialog(this);
     FileDialog.setDirectory(DirectoryPath);
     if (FileDialog.exec()== QDialog::Accepted) {
         DirectoryPath= FileDialog.directory().absolutePath();

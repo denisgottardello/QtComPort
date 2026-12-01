@@ -74,7 +74,7 @@ void QDCommandsSequence::on_QPBExport_clicked() {
 }
 
 void QDCommandsSequence::on_QPBImport_clicked() {
-    QFileDialog FileDialog;
+    QFileDialog FileDialog(this);
     FileDialog.setViewMode(QFileDialog::Detail);
     FileDialog.setNameFilter(tr("(*.xml)"));
     if (FileDialog.exec()== QDialog::Accepted) {
